@@ -26,7 +26,9 @@ class PoolController:
         try:
             print("Fetching Raydium...")
             ray_pools = self.raydium.get_filtered_pools()
-            self.raydium.save_to_file(ray_pools, filename="data/raydium_pools.json")
+            self.raydium.save_to_file(
+                ray_pools, filename="PythonEngine/PoolData/raydium_pools.json"
+            )
             print(f"✅ Raydium: {len(ray_pools)} pools saved.")
         except Exception as e:
             print(f"❌ Raydium failed: {e}")
@@ -35,7 +37,9 @@ class PoolController:
         try:
             print("Fetching Meteora...")
             met_pools = self.meteora.get_filtered_pools()
-            self.meteora.save_to_file(met_pools, filename="data/meteora_pools.json")
+            self.meteora.save_to_file(
+                met_pools, filename="PythonEngine/PoolData/meteora_pools.json"
+            )
             print(f"✅ Meteora: {len(met_pools)} pools saved.")
         except Exception as e:
             print(f"❌ Meteora failed: {e}")
@@ -44,22 +48,24 @@ class PoolController:
         try:
             print("Fetching Orca...")
             orca_pools = self.orca.get_filtered_pools()
-            self.orca.save_to_file(orca_pools, filename="data/orca_pools.json")
+            self.orca.save_to_file(
+                orca_pools, filename="PythonEngine/PoolData/orca_pools.json"
+            )
             print(f"✅ Orca: {len(orca_pools)} pools saved.")
         except Exception as e:
             print(f"❌ Orca failed: {e}")
 
         print("All updates complete.")
 
-    def run_time(self, interval=3600):
+    def run_time(self, interval=300):
         """
         Runs the fetch immediately, then loops every `interval` seconds.
         """
-        print("🚀 PoolController started. Updating JSON files every 1 hour.")
+        print("🚀 PoolController started. Updating JSON files every 5 minutes.")
 
         while True:
             self.update_all_jsons()
 
             print(f"\nWaiting {interval} seconds until next update...")
-            # 3600 seconds = 1 hour
+
             time.sleep(interval)
